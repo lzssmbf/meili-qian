@@ -400,7 +400,7 @@ function CalendarPage({
             const shifts = date ? data.shifts.filter((shift) => shift.date === date) : []
             const off = date ? data.daysOff.find((day) => day.date === date) : undefined
             return date ? <button type="button" role="gridcell" key={date}
-              className={`calendar-day ${date === selectedDate ? 'selected' : ''} ${date === today() ? 'is-today' : ''}`}
+              className={`calendar-day ${shifts.length ? 'shift-day' : ''} ${off ? 'day-off' : ''} ${date === selectedDate ? 'selected' : ''} ${date === today() ? 'is-today' : ''}`}
               aria-label={`${date}${shifts.length ? `, ${shifts.length} shifts` : ''}${off ? ', day off' : ''}`}
               aria-selected={date === selectedDate} onClick={() => onSelectDate(date)}>
               <span className="day-number">{Number(date.slice(-2))}</span>

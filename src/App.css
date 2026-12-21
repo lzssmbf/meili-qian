@@ -371,3 +371,256 @@ button:disabled { cursor: not-allowed; opacity: .5; }
   .overview-card strong { font-size: 15px; }
   .calendar-day { min-height: 53px; }
 }
+
+@media (max-width: 699px) {
+  #root, .app-shell, .app-main { width: 100%; min-width: 0; min-height: 100vh; min-height: 100dvh; }
+  body { font-size: 16px; }
+  .app-main { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .page-content button { min-height: 44px; }
+
+  .topbar {
+    min-height: 70px;
+    gap: 10px;
+    padding: 10px 14px;
+  }
+  .mobile-brand .brand { gap: 7px; }
+  .mobile-brand .brand-mark { width: 36px; height: 36px; font-size: 22px; }
+  .mobile-brand .brand-name { font-size: 15px; white-space: nowrap; }
+  .topbar-copy h1 { font-size: 17px; }
+  .avatar { width: 44px; height: 44px; flex: 0 0 44px; font-size: 16px; }
+  .page-content { width: 100%; padding: 15px 12px 24px; }
+  .page-stack { gap: 13px; }
+  .welcome-row { min-height: 44px; gap: 8px; }
+  .welcome-row .muted { font-size: 15px; line-height: 1.35; }
+
+  .button-primary, .button-secondary {
+    min-height: 48px;
+    padding: 0 15px;
+    border-radius: 13px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  .text-button { min-height: 44px; padding: 8px 10px; font-size: 14px; }
+  .icon-button { width: 44px; height: 44px; border-radius: 12px; font-size: 25px; }
+  .month-controls { gap: 6px; }
+  .month-chip { min-height: 44px; padding: 0 11px; font-size: 14px; }
+
+  .overview-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .overview-card {
+    min-width: 0;
+    min-height: 112px;
+    padding: 13px;
+    border-radius: 16px;
+  }
+  .overview-card .card-label { margin-bottom: 7px; font-size: 14px; line-height: 1.25; }
+  .overview-card strong { font-size: clamp(24px, 7vw, 30px); line-height: 1.1; letter-spacing: -.6px; }
+  .overview-card strong small { font-size: 15px; }
+  .overview-card .card-foot { margin-top: 6px; font-size: 12px; line-height: 1.3; }
+  .overview-card::after { right: -24px; bottom: -43px; width: 90px; height: 90px; }
+  .money-overview .overview-card:nth-child(3),
+  .report-cards .overview-card:nth-child(3) {
+    grid-column: 1 / -1;
+    min-height: 82px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: center;
+    column-gap: 12px;
+  }
+  .money-overview .overview-card:nth-child(3) .card-label,
+  .report-cards .overview-card:nth-child(3) .card-label { grid-column: 1; margin: 0; }
+  .money-overview .overview-card:nth-child(3) strong,
+  .report-cards .overview-card:nth-child(3) strong { grid-column: 2; grid-row: 1 / span 2; }
+  .money-overview .overview-card:nth-child(3) .card-foot,
+  .report-cards .overview-card:nth-child(3) .card-foot { grid-column: 1; }
+
+  .panel { padding: 15px; border-radius: 16px; }
+  .panel-heading { min-height: 44px; gap: 8px; margin-bottom: 11px; }
+  .eyebrow { font-size: 11px; letter-spacing: 1.2px; }
+  .panel-heading h2 { margin-top: 4px; font-size: 19px; line-height: 1.25; }
+  .calendar-heading h2 { font-size: 20px; }
+  .calendar-heading { align-items: center; }
+  .calendar-grid { gap: 2px; }
+  .weekday { min-height: 30px; place-items: center; font-size: 12px; }
+  .calendar-day {
+    min-height: 57px;
+    align-items: center;
+    padding: 4px 2px;
+    border-width: 1.5px;
+    border-radius: 11px;
+    text-align: center;
+  }
+  .calendar-day.shift-day { background: #fbf5f9; }
+  .calendar-day.day-off { background: #f0f5ef; }
+  .calendar-day.selected {
+    border-color: var(--accent);
+    background: #f2e3ec;
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+  .calendar-day.day-off.selected { background: #e6f0e5; }
+  .day-number { width: 30px; height: 30px; font-size: 16px; font-weight: 600; }
+  .is-today .day-number { box-shadow: 0 0 0 2px var(--surface); }
+  .day-shift-count { width: 100%; margin-top: 2px; color: #854267; font-size: 9px; line-height: 1.1; }
+  .day-off-tag { margin-top: 2px; padding: 2px 4px; color: #52715a; font-size: 9px; line-height: 1.1; }
+  .day-dots { gap: 4px; margin: 3px auto 0; }
+  .day-dots i { width: 5px; height: 5px; }
+  .calendar-legend { flex-wrap: wrap; gap: 12px; margin-top: 7px; padding-top: 9px; font-size: 13px; }
+  .calendar-legend span { min-height: 28px; gap: 7px; }
+  .legend-dot { width: 9px; height: 9px; }
+
+  .day-panel { padding: 15px; }
+  .day-panel .panel-heading { margin-bottom: 5px; }
+  .day-panel .panel-heading h2 { font-size: 18px; }
+  .shift-item { min-height: 64px; gap: 9px; padding: 9px 0; }
+  .shift-accent { width: 4px; height: 42px; }
+  .shift-info { gap: 4px; }
+  .shift-info strong { font-size: 15px; }
+  .shift-info span, .shift-info small { font-size: 13px; line-height: 1.3; }
+  .shift-trailing { gap: 2px; }
+  .shift-trailing strong { font-size: 14px; }
+  .shift-edit-button { padding: 6px; }
+  .remove-button { width: 44px; height: 44px; border-radius: 11px; font-size: 24px; }
+  .day-off-note { min-height: 60px; padding: 12px; }
+  .day-off-note strong { font-size: 15px; }
+  .day-off-note p { font-size: 14px; line-height: 1.35; }
+  .day-off-control { min-height: 54px; gap: 6px; margin-top: 8px; padding-top: 8px; }
+  .day-off-control input { min-height: 46px; width: min(57%, 240px); padding: 9px; font-size: 14px; }
+  .empty-state { min-height: 110px; padding: 12px; }
+  .compact-empty { min-height: 82px; }
+  .empty-illustration { margin-bottom: 4px; font-size: 24px; }
+  .empty-state strong { font-size: 15px; }
+  .empty-state p { margin-top: 4px; font-size: 14px; line-height: 1.35; }
+
+  .form-card { margin-top: 10px; padding: 13px; border-radius: 14px; }
+  .form-heading { min-height: 42px; margin-bottom: 8px; font-size: 15px; }
+  .stacked-form { gap: 13px; }
+  .form-card label, .stacked-form label { gap: 6px; font-size: 14px; line-height: 1.3; }
+  .form-card input, .form-card select, .stacked-form input, .stacked-form select,
+  .inline-add-form input, .settings-panel select, .day-off-control input {
+    min-height: 48px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    font-size: 16px;
+  }
+  .form-grid { gap: 9px; }
+  .check-label { min-height: 44px; gap: 9px !important; font-size: 14px !important; }
+  .check-label input { width: 20px; min-height: 20px; }
+  .form-error { font-size: 14px; line-height: 1.4; }
+  .small-copy, .field-hint { font-size: 14px; line-height: 1.45; }
+
+  .account-grid { gap: 9px; }
+  .account-card { min-height: 92px; gap: 8px 10px; padding: 12px; border-radius: 14px; }
+  .account-icon { width: 40px; height: 40px; border-radius: 13px; font-size: 16px; }
+  .account-card div { gap: 4px; }
+  .account-card div span { font-size: 14px; }
+  .account-card div strong { font-size: clamp(18px, 5.3vw, 23px); }
+  .account-caption { font-size: 12px; }
+  .segmented-control { min-height: 48px; padding: 4px; border-radius: 12px; }
+  .segmented-control button { min-height: 44px; border-radius: 9px; font-size: 15px; }
+  .transaction-panel .stacked-form { margin-top: 12px; }
+  .salary-helper { margin: -2px 0 12px; font-size: 15px; line-height: 1.45; }
+  .activity-row { min-height: 66px; gap: 9px; }
+  .activity-kind { width: 40px; height: 40px; border-radius: 13px; font-size: 20px; }
+  .activity-copy { gap: 4px; }
+  .activity-copy strong { font-size: 15px; }
+  .activity-copy span { font-size: 13px; line-height: 1.3; }
+  .activity-row > strong { font-size: 14px; }
+
+  .reports-grid { gap: 13px; }
+  .chart-panel { min-height: 0; }
+  .chart-panel .panel-heading { align-items: flex-start; }
+  .chart-legend { flex-wrap: wrap; justify-content: flex-end; gap: 6px; font-size: 12px; }
+  .chart-legend i { width: 9px; height: 9px; margin-left: 2px; }
+  .bar-chart { height: 165px; gap: clamp(22px, 12vw, 50px); padding-top: 5px; }
+  .bar-group { width: 86px; }
+  .bar-pair { height: 132px; gap: 9px; }
+  .bar-value { height: 18px; font-size: 9px; }
+  .bar { width: 27px; }
+  .bar-month { padding: 7px 0; font-size: 13px; }
+  .category-chart { gap: 16px; }
+  .category-chart-row > div { margin-bottom: 7px; font-size: 14px; }
+  .category-chart-row > div strong { font-size: 14px; }
+  .category-chart-row > i { height: 9px; }
+  .salary-report-grid { gap: 9px; }
+  .salary-report-grid > div { min-height: 78px; justify-content: center; gap: 7px; padding: 11px; }
+  .salary-report-grid span { font-size: 14px; }
+  .salary-report-grid strong { font-size: clamp(16px, 4.8vw, 20px); }
+
+  .settings-layout { gap: 13px; }
+  .settings-intro { padding: 3px 2px; }
+  .settings-intro h2 { margin: 6px 0; font-size: 23px; line-height: 1.2; }
+  .settings-intro p { font-size: 15px; line-height: 1.4; }
+  .settings-grid { gap: 13px; }
+  .settings-panel { min-height: 0; gap: 12px; }
+  .holiday-settings { gap: 10px; padding-top: 12px; }
+  .holiday-settings > strong { font-size: 15px; }
+  .holiday-rule-row { min-height: 52px; padding: 7px 10px; }
+  .holiday-rule-row strong { font-size: 14px; }
+  .holiday-rule-row small { font-size: 13px; }
+  .holiday-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  .holiday-form input { min-height: 48px; padding: 8px 10px; border-radius: 10px; font-size: 15px; }
+  .holiday-form input:first-child { grid-column: 1 / -1; }
+  .holiday-form .button-secondary { grid-column: 1 / -1; min-height: 48px; font-size: 15px; }
+  .settings-list-row { min-height: 54px; gap: 9px; }
+  .settings-list-row strong { font-size: 14px; }
+  .settings-list-row > div span { font-size: 13px; }
+  .list-avatar { width: 36px; height: 36px; border-radius: 12px; font-size: 14px; }
+  .category-swatch { width: 10px; height: 10px; margin: 0 12px; }
+  .inline-add-form { flex-wrap: wrap; gap: 8px; }
+  .inline-add-form input { min-width: 0; }
+  .inline-add-form input[name='rate'] { max-width: 130px; }
+  .inline-add-form .button-secondary { min-height: 48px; }
+  .compact-segment { min-width: 220px; }
+  .file-picker { min-height: 48px; flex-wrap: wrap; gap: 8px; font-size: 15px; }
+  .file-picker input { max-width: 100%; font-size: 14px; }
+  .backup-panel > .button-secondary { align-self: stretch; }
+  .privacy-card { gap: 12px; padding: 14px; border-radius: 14px; }
+  .privacy-icon { font-size: 24px; }
+  .privacy-card strong { font-size: 15px; }
+  .privacy-card p { margin-top: 5px; font-size: 14px; line-height: 1.45; }
+  .settings-error { padding: 12px; }
+
+  .mobile-navigation {
+    padding: 5px 8px calc(5px + env(safe-area-inset-bottom));
+  }
+  .mobile-navigation .nav-items { gap: 4px; }
+  .mobile-navigation .nav-item {
+    min-height: 58px;
+    gap: 2px;
+    padding: 4px 2px;
+    border-radius: 13px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .mobile-navigation .nav-symbol { width: auto; font-size: 24px; line-height: 1.1; }
+  .modal-card { padding: 23px; border-radius: 18px; }
+  .modal-close { width: 44px; height: 44px; font-size: 25px; }
+  .modal-card h2 { margin: 10px 38px 9px 0; font-size: 23px; line-height: 1.25; }
+  .modal-card p { font-size: 15px; line-height: 1.5; }
+  .restore-choice { gap: 10px; margin: 17px 0 12px; }
+}
+
+@media (max-width: 389px) {
+  .page-content { padding-right: 10px; padding-left: 10px; }
+  .overview-cards { gap: 7px; }
+  .overview-card { min-height: 108px; padding: 11px; }
+  .overview-card .card-label { font-size: 14px; }
+  .overview-card strong { font-size: 27px; }
+  .overview-card .card-foot { font-size: 12px; }
+  .calendar-day { min-height: 54px; }
+  .day-number { width: 28px; height: 28px; }
+  .day-shift-count, .day-off-tag { font-size: 8px; }
+  .shift-trailing { gap: 0; }
+  .shift-trailing strong { font-size: 13px; }
+  .shift-edit-button { font-size: 13px; }
+  .chart-panel .panel-heading { gap: 4px; }
+  .chart-legend { font-size: 11px; }
+  .inline-add-form input[name='rate'] { max-width: 112px; }
+  .mobile-navigation .nav-item { font-size: 13px; }
+}
+
+@media (min-width: 420px) and (max-width: 699px) {
+  .page-content { padding-right: 16px; padding-left: 16px; }
+  .calendar-day { min-height: 62px; }
+  .day-number { width: 32px; height: 32px; font-size: 17px; }
+  .day-shift-count, .day-off-tag { font-size: 10px; }
+}
