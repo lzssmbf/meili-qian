@@ -397,13 +397,14 @@ function CalendarPage({
           {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day) => <div className="weekday" key={day}>{day}</div>)}
           {calendarCells.map((date, index) => {
             const shifts = date ? data.shifts.filter((shift) => shift.date === date) : []
+            const workedHours = shifts.reduce((total, shift) => total + hoursForShift(shift), 0)
             const off = date ? data.daysOff.find((day) => day.date === date) : undefined
             return date ? <button type="button" role="gridcell" key={date}
               className={`calendar-day ${shifts.length ? 'shift-day' : ''} ${off ? 'day-off' : ''} ${date === selectedDate ? 'selected' : ''} ${date === today() ? 'is-today' : ''}`}
-              aria-label={`${date}${shifts.length ? `, ${shifts.length} shifts` : ''}${off ? ', day off' : ''}`}
+              aria-label={`${date}${workedHours > 0 ? `, ${workedHours.toFixed(1)} hours worked` : ''}${off ? ', day off' : ''}`}
               aria-selected={date === selectedDate} onClick={() => onSelectDate(date)}>
               <span className="day-number">{Number(date.slice(-2))}</span>
-              {shifts.length > 0 && <span className="day-shift-count">{shifts.length} {shifts.length === 1 ? 'shift' : 'shifts'}</span>}
+              {workedHours > 0 && <span className="day-shift-count">{Number.isInteger(workedHours) ? workedHours : workedHours.toFixed(1)}h</span>}
               {off && <span className="day-off-tag">Day off</span>}
               {shifts.length > 0 && <span className="day-dots">{shifts.slice(0, 3).map((shift) => <i key={shift.id} />)}</span>}
             </button> : <div className="calendar-day empty-day" key={`empty-${index}`} role="gridcell" aria-hidden="true" />
