@@ -382,7 +382,6 @@ function CalendarPage({
     <section className="overview-cards">
       <article className="overview-card card-lilac"><span className="card-label">Expected earnings</span><strong>{money(earnings)}</strong><span className="card-foot">{monthLabel(month)}</span></article>
       <article className="overview-card card-peach"><span className="card-label">Hours worked</span><strong>{monthHours(data, month).toFixed(1)} <small>hrs</small></strong><span className="card-foot">{monthShifts.length} {monthShifts.length === 1 ? 'shift' : 'shifts'} logged</span></article>
-      <article className="overview-card card-sage"><span className="card-label">Salary still unpaid</span><strong>{money(Math.max(0, earnings - monthPayments(data, month)))}</strong><span className="card-foot">Based on logged shifts</span></article>
     </section>
     <div className="calendar-layout">
       <section className="panel calendar-panel">
