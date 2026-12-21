@@ -174,6 +174,9 @@ button:disabled { cursor: not-allowed; opacity: .5; }
   font-size: 11px;
 }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.shift-time-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.shift-time-grid > label { min-width: 0; }
+.shift-time-grid input { min-width: 0; width: 100%; }
 .check-label { display: flex !important; flex-direction: row !important; align-items: center; }
 .check-label input { width: 15px; min-height: 15px; accent-color: var(--accent); }
 .form-error { margin: 0; color: #b94a56; font-size: 10px; line-height: 1.5; }
@@ -283,15 +286,24 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 .restore-choice { display: flex; flex-direction: column; gap: 9px; margin: 20px 0 13px; }
 .restore-choice button { width: 100%; }
 
+.day-details-backdrop { z-index: 11; }
+.day-details-modal {
+  position: relative;
+  width: min(560px, calc(100vw - 40px));
+  max-height: min(90vh, 820px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.day-details-heading { position: relative; padding-right: 48px; }
+.day-details-heading .modal-close { top: 0; right: 0; }
+.add-shift-modal-button { width: 100%; margin-top: 10px; }
+
 @media (min-width: 700px) and (max-width: 1050px) {
   .desktop-sidebar { width: 210px; padding-right: 15px; padding-left: 15px; }
   .app-main { margin-left: 210px; }
   .topbar { padding-right: 28px; padding-left: 28px; }
   .page-content { padding-right: 26px; padding-left: 26px; }
   .calendar-layout { grid-template-columns: minmax(0, 1fr); }
-  .day-panel { display: grid; grid-template-columns: 1fr 1fr; align-items: start; column-gap: 22px; }
-  .day-panel > .panel-heading { grid-column: 1 / -1; }
-  .day-panel > .day-off-control, .day-panel > .shift-form { grid-column: 1 / -1; }
   .reports-grid { grid-template-columns: 1fr; }
 }
 
@@ -332,6 +344,18 @@ button:disabled { cursor: not-allowed; opacity: .5; }
   .day-off-tag { font-size: 6px; }
   .calendar-legend { margin-top: 9px; padding-top: 9px; }
   .day-panel { display: block; }
+  .day-details-backdrop { align-items: end; padding: 0; }
+  .day-details-modal {
+    width: 100%;
+    max-height: min(90vh, 90dvh);
+    padding: 16px 15px calc(18px + env(safe-area-inset-bottom));
+    border-radius: 20px 20px 0 0;
+  }
+  .day-details-heading { min-height: 48px; padding-right: 52px; }
+  .day-details-heading .modal-close { top: 0; right: 0; }
+  .shift-time-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shift-time-grid > label { min-width: 0; }
+  .shift-time-grid input { min-width: 0; width: 100%; }
   .topbar-copy h1 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .account-card { padding: 12px; }
   .salary-report-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

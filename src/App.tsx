@@ -282,9 +282,32 @@ function CalendarPage({
   onCommit: (change: (current: AppData) => AppData) => Promise<boolean>
 }) {
   const [showShiftForm, setShowShiftForm] = useState(false)
+  const [isDayDetailsOpen, setIsDayDetailsOpen] = useState(false)
   const [editingShift, setEditingShift] = useState<Shift | null>(null)
   const [dayOffNote, setDayOffNote] = useState('')
   const [formError, setFormError] = useState('')
+  useEffect(() => {
+    if (!isDayDetailsOpen) return
+    const previousOverflow = document.body.style.overflow
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsDayDetailsOpen(false)
+    }
+    document.body.style.overflow = 'hidden'
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [isDayDetailsOpen])
+
+  const openDayDetails = (date: string) => {
+    onSelectDate(date)
+    setDayOffNote('')
+    setEditingShift(null)
+    setFormError('')
+    setShowShiftForm(true)
+    setIsDayDetailsOpen(true)
+  }
   const selectedShifts = data.shifts.filter((shift) => shift.date === selectedDate)
   const selectedOff = data.daysOff.find((day) => day.date === selectedDate)
   const holidayRule = data.settings.holidayRules.find((rule) => rule.date === selectedDate)
@@ -373,11 +396,6 @@ function CalendarPage({
   return <div className="page-stack">
     <section className="welcome-row">
       <div><p className="muted">A little structure for a lot of peace of mind.</p></div>
-      <button type="button" className="button-primary" onClick={() => {
-        setEditingShift(null)
-        setFormError('')
-        setShowShiftForm((visible) => !visible)
-      }}>＋ Add a shift</button>
     </section>
     <section className="overview-cards">
       <article className="overview-card card-lilac"><span className="card-label">Expected earnings</span><strong>{money(earnings)}</strong><span className="card-foot">{monthLabel(month)}</span></article>
@@ -402,7 +420,7 @@ function CalendarPage({
             return date ? <button type="button" role="gridcell" key={date}
               className={`calendar-day ${shifts.length ? 'shift-day' : ''} ${off ? 'day-off' : ''} ${date === selectedDate ? 'selected' : ''} ${date === today() ? 'is-today' : ''}`}
               aria-label={`${date}${workedHours > 0 ? `, ${workedHours.toFixed(1)} hours worked` : ''}${off ? ', day off' : ''}`}
-              aria-selected={date === selectedDate} onClick={() => onSelectDate(date)}>
+              aria-selected={date === selectedDate} onClick={() => openDayDetails(date)}>
               <span className="day-number">{Number(date.slice(-2))}</span>
               {workedHours > 0 && <span className="day-shift-count">{Number.isInteger(workedHours) ? workedHours : workedHours.toFixed(1)}h</span>}
               {off && <span className="day-off-tag">Day off</span>}
@@ -413,8 +431,15 @@ function CalendarPage({
         <div className="calendar-legend"><span><i className="legend-dot shift-dot" /> Work shift</span><span><i className="legend-dot off-dot" /> Day off</span></div>
       </section>
 
-      <section className="panel day-panel">
-        <div className="panel-heading"><div><span className="eyebrow">DAY DETAILS</span><h2>{new Intl.DateTimeFormat('en', { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date(`${selectedDate}T12:00:00`))}</h2></div></div>
+    </div>
+    {isDayDetailsOpen && <div className="modal-backdrop day-details-backdrop" role="presentation" onMouseDown={(event) => {
+      if (event.target === event.currentTarget) setIsDayDetailsOpen(false)
+    }}>
+      <section className="panel day-panel day-details-modal" role="dialog" aria-modal="true" aria-labelledby="day-details-title">
+        <div className="panel-heading day-details-heading">
+          <div><span className="eyebrow">DAY DETAILS</span><h2 id="day-details-title">{new Intl.DateTimeFormat('en', { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date(`${selectedDate}T12:00:00`))}</h2></div>
+          <button type="button" className="modal-close" onClick={() => setIsDayDetailsOpen(false)} aria-label="Close day details">×</button>
+        </div>
         {selectedOff ? <div className="day-off-note"><span className="day-off-icon">✿</span><div><strong>Day off</strong><p>{selectedOff.note || 'A little room to recharge.'}</p></div></div> : null}
         {selectedShifts.length ? <div className="shift-list">{selectedShifts.map((shift) => <article className="shift-item" key={shift.id}>
           <span className="shift-accent" />
@@ -425,6 +450,11 @@ function CalendarPage({
             setShowShiftForm(true)
           }}>Edit</button><button type="button" className="remove-button" onClick={() => removeShift(shift)} aria-label={`Delete ${shift.workplaceName} shift`}>×</button></div>
         </article>)}</div> : !selectedOff && <div className="empty-state compact-empty"><span className="empty-illustration">☼</span><strong>No plans on this day</strong><p>Add a shift or mark it as a day off.</p></div>}
+        {!showShiftForm && <button type="button" className="button-secondary add-shift-modal-button" onClick={() => {
+          setEditingShift(null)
+          setFormError('')
+          setShowShiftForm(true)
+        }}>＋ Add a shift</button>}
         {showShiftForm && <form className="form-card shift-form" onSubmit={(event) => void submitShift(event)}>
           <div className="form-heading"><strong>{editingShift ? 'Edit work shift' : 'New work shift'}</strong><button type="button" className="remove-button" onClick={() => {
             setShowShiftForm(false)
@@ -437,7 +467,7 @@ function CalendarPage({
               const rateField = event.currentTarget.form?.elements.namedItem('hourlyRate')
               if (rateField instanceof HTMLInputElement) rateField.value = String(workplace?.hourlyRate ?? data.settings.hourlyRate)
             }}><option value="" disabled>Choose workplace</option>{data.workplaces.map((place) => <option value={place.id} key={place.id}>{place.name}</option>)}</select></label>
-            <div className="form-grid"><label>Start<input name="startTime" type="time" required defaultValue={editingShift?.startTime ?? '09:00'} /></label><label>End<input name="endTime" type="time" required defaultValue={editingShift?.endTime ?? '17:00'} /></label></div>
+            <div className="form-grid shift-time-grid"><label>Start<input name="startTime" type="time" required defaultValue={editingShift?.startTime ?? '09:00'} /></label><label>End<input name="endTime" type="time" required defaultValue={editingShift?.endTime ?? '17:00'} /></label></div>
             <div className="form-grid"><label>Break (minutes)<input name="breakMinutes" type="number" min="0" max="720" defaultValue={editingShift?.breakMinutes ?? 0} /></label><label>Hourly rate<input name="hourlyRate" type="number" min="0" step="1" defaultValue={editingShift?.hourlyRate ?? data.workplaces.find((place) => place.id === editingShift?.workplaceId)?.hourlyRate ?? data.settings.hourlyRate} /></label></div>
             <label className="check-label"><input name="holidayEligible" type="checkbox" defaultChecked={editingShift?.holidayEligible ?? Boolean(holidayRule)} /> Apply holiday pay ({editingShift?.holidayMultiplier ?? holidayRule?.multiplier ?? data.settings.holidayMultiplier}×){holidayRule ? ` · ${holidayRule.label}` : ''}</label>
             <button className="button-primary full-button" type="submit">{editingShift ? 'Update shift' : 'Save shift'}</button>
@@ -448,7 +478,7 @@ function CalendarPage({
           <button type="button" className="text-button" onClick={() => void toggleDayOff()}>{selectedOff ? 'Remove day off' : '＋ Mark day off'}</button>
         </div>
       </section>
-    </div>
+    </div>}
   </div>
 }
 
