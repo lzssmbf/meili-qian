@@ -135,6 +135,8 @@ export function parseBackup(value: unknown): AppData {
     typeof settings.holidayMultiplier !== 'number' ||
     !Number.isFinite(settings.holidayMultiplier) ||
     settings.holidayMultiplier < 1 ||
+        (settings.openingBalance !== undefined &&
+      (typeof settings.openingBalance !== 'number' || !Number.isFinite(settings.openingBalance))) ||
     !['light', 'dark', 'system'].includes(String(settings.appearance))
   ) {
     throw new Error('The backup contains invalid settings.')

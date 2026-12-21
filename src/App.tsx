@@ -46,6 +46,7 @@ const monthPayments = (data: AppData, month: string) =>
 const monthTransactions = (data: AppData, month: string) =>
   data.transactions.filter((transaction) => monthKey(transaction.date) === month)
 const accountBalance = (data: AppData, accountId: string) =>
+  (accountId === 'account-bank' ? data.settings.openingBalance ?? 0 : 0) +
   data.transactions
     .filter((transaction) => transaction.accountId === accountId)
     .reduce((sum, transaction) => sum + (transaction.kind === 'income' ? transaction.amount : -transaction.amount), 0)
@@ -683,13 +684,14 @@ function SettingsPage({ data, onCommit, onExport, onBackupFile }: {
     const values = new FormData(event.currentTarget)
     const hourlyRate = Number(values.get('hourlyRate'))
     const holidayMultiplier = Number(values.get('holidayMultiplier'))
-    if (!Number.isFinite(hourlyRate) || hourlyRate < 0 || !Number.isFinite(holidayMultiplier) || holidayMultiplier < 1) {
+        const openingBalance = Number(values.get('openingBalance') || 0)
+    if (!Number.isFinite(hourlyRate) || hourlyRate < 0 || !Number.isFinite(holidayMultiplier) || holidayMultiplier < 1 || !Number.isFinite(openingBalance)) {
       setFormError('Enter a valid hourly rate and a holiday multiplier of at least 1.')
       return
     }
     if (await onCommit((current) => ({
       ...current,
-      settings: { ...current.settings, hourlyRate, holidayMultiplier, appearance },
+      settings: { ...current.settings, hourlyRate, holidayMultiplier, openingBalance, appearance },
     }))) setFormError('')
   }
 
@@ -785,6 +787,7 @@ function SettingsPage({ data, onCommit, onExport, onBackupFile }: {
           <label>Default hourly rate (NT$)<input name="hourlyRate" type="number" min="0" step="1" defaultValue={data.settings.hourlyRate} /></label>
           <label>Holiday pay multiplier<input name="holidayMultiplier" type="number" min="1" step="0.1" defaultValue={data.settings.holidayMultiplier} /><span className="field-hint">Only shifts you mark as holiday-eligible use this rate.</span></label>
           <label>Appearance<select value={appearance} onChange={(event) => setAppearance(event.target.value as 'light' | 'dark' | 'system')}><option value="light">Light</option><option value="dark">Dark</option><option value="system">Match device setting</option></select></label>
+                    <label>Opening balance (NT$)<input name="openingBalance" type="number" step="1" defaultValue={data.settings.openingBalance ?? 0} /><span className="field-hint">Your starting cash before tracked transactions.</span></label>
           <button className="button-primary" type="submit">Save preferences</button>
         </form>
         <div className="holiday-settings">

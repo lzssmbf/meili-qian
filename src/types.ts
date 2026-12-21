@@ -60,6 +60,7 @@ export interface SalaryPayment {
 export interface AppSettings {
   hourlyRate: number
   holidayMultiplier: number
+  openingBalance: number
   appearance: 'light' | 'dark' | 'system'
   holidayRules: HolidayRule[]
 }
@@ -85,7 +86,7 @@ export interface AppData {
 
 export const DEFAULT_DATA: AppData = {
   schemaVersion: 1,
-  settings: { hourlyRate: 200, holidayMultiplier: 2, appearance: 'light', holidayRules: [] },
+  settings: { hourlyRate: 200, holidayMultiplier: 2, openingBalance: 0, appearance: 'light', holidayRules: [] },
   workplaces: [],
   shifts: [],
   daysOff: [],
